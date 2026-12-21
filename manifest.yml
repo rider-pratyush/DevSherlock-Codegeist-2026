@@ -1,0 +1,93 @@
+app:
+  id: ari:cloud:ecosystem::app/5d1337ce-62f5-4848-8ee0-b41e55e7f770
+  runtime:
+    name: nodejs26.x
+    memoryMB: 256
+    architecture: arm64
+  # Discovery metadata for rovo:skill / rovo:mcp (required from 2027-01-05).
+  rovo:
+    tag: sherlock
+    description: Investigate production incidents in Jira and find root-cause changes with evidence
+    keywords:
+      - incident
+      - root-cause
+      - postmortem
+
+modules:
+  rovo:agent:
+    - key: devsherlock-agent
+      name: DevSherlock
+      description: Investigates a production incident and ranks the changes that likely caused it, with evidence.
+      prompt: resource:agent-prompts;agent-prompt.md
+      conversationStarters:
+        - Investigate this incident
+        - What changed before this incident started?
+      actions:
+        - get_case
+      skills:
+        - investigate-change-incident
+        - find-similar-incidents
+        - draft-postmortem
+
+  rovo:skill:
+    - key: investigate-change-incident
+      source:
+        dir: src/agent/skills/investigate-change-incident
+      dependencies:
+        tools:
+          - get_case
+    - key: find-similar-incidents
+      source:
+        dir: src/agent/skills/find-similar-incidents
+    - key: draft-postmortem
+      source:
+        dir: src/agent/skills/draft-postmortem
+      dependencies:
+        tools:
+          - get_case
+
+  # Read-only tools only (CLAUDE.md non-negotiable).
+  rovo:mcp:
+    - key: devsherlock-mcp
+      name: DevSherlock
+      tools:
+        - get_case
+
+  action:
+    - key: get_case
+      name: Get investigation case
+      function: get-case-fn
+      actionVerb: GET
+      description: |
+        Return the status and results of a DevSherlock investigation case: progress, ranked suspect
+        changes, hypotheses with cited evidence IDs, and rejected claims.
+      inputs:
+        caseId:
+          title: Case ID
+          type: string
+          required: true
+          description: The case ID returned when the investigation was started.
+
+  jira:issuePanel:
+    - key: devsherlock-panel
+      resource: panel
+      render: native
+      resolver:
+        function: panel-resolver
+      title: DevSherlock
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+
+  function:
+    - key: get-case-fn
+      handler: actions/getCase.handler
+    - key: panel-resolver
+      handler: resolvers/panel.handler
+
+resources:
+  - key: panel
+    path: src/frontend/index.tsx
+  - key: agent-prompts
+    path: src/agent/prompts
+
+permissions:
+  scopes: []

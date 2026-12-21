@@ -1,0 +1,17 @@
+# Decisions
+
+One line per decision and why.
+
+- 2026-12-18 — Use `rovo:skill` (Preview) for the 3 playbooks. It's confirmed in the Forge docs (manifest-reference/modules/rovo-skill), even though `list-forge-modules` leaves it out. Fallback if `forge lint` rejects it: put the playbook text in the agent prompt.
+- 2026-12-18 — Skill layout: `source.dir` points to one directory per skill containing SKILL.md (frontmatter `name` must match the directory name: lowercase, ≤55 chars). List actions under `dependencies.tools` and again in `allowed-tools`. No scripts while it's in Preview. The agent lists the skill keys under `skills`.
+- 2026-12-18 — Declare `app.rovo` metadata (tag ≤8 chars, description ≤100 chars, keywords ≤50 chars combined). It's required for `rovo:skill`/`rovo:mcp` from 2027-01-05, and it lets clients discover our tools.
+- 2026-12-18 — `rovo:mcp`: name ≤30 chars, `tools` = action keys (<64 chars, ≤50 tools). Third-party clients connect to `https://mcp.atlassian.com/forge/<appId uuid>` after an admin turns on the tools under Connected apps. Read-only tools only.
+- 2026-12-18 — Spike 1: `rovo:skill` passes `forge lint` and server-side validation on deploy (CLI 16.2.0), so no agent-prompt fallback is needed.
+- 2026-12-18 — App registered as `devsherlock` (app id 5d1337ce-…) in Developer Space "devsherlock". Runtime nodejs26.x, kept from the scaffold.
+- 2026-12-18 — tsconfig has no `noEmit`, because Forge's ts-loader reads tsconfig and emits nothing with it. Typecheck with `npm run typecheck` (passes `--noEmit`).
+- 2026-12-18 — Bitbucket spike: `forge lint` rejects Jira + Bitbucket scopes in one manifest ("Workspace scopes can not be used with site scopes"). Multi-app compatibility supports only Jira + Confluence; Bitbucket needs Global Apps (EAP, sign-up). So Bitbucket diff access needs a separate path (see the open decision).
+- 2026-12-18 — Bitbucket access: call the Bitbucket REST API directly from the main app; no companion app. One app, one install and one settings page keep setup simple for judges. Both options needed egress anyway, since the companion's web trigger is also an outside address. Per our reading of the 2026 rules, none of the targeted bonuses (Agents, MCP, Teamwork Graph, Marketplace) depend on "Runs on Atlassian".
+- 2026-12-18 — Bitbucket credentials are per install, not a Forge variable, which would share one token across every install. A UI Kit `jira:adminPage` collects the workspace and the installer's own Bitbucket API token, stored with KVS secret storage (`kvs.setSecret`, to be verified against the docs) and never logged. Token permissions: read repositories and pull requests, write pull requests. Egress: `api.bitbucket.org` only.
+- 2026-12-18 — Teamwork Graph stays the source for PR, commit and deploy metadata. The Bitbucket API is used only for diffs and for creating the fix PR, which happens only after approval.
+- 2026-12-18 — Deleted the scaffold's AGENTS.md, which said to use plain JavaScript. CLAUDE.md is the single source of project rules.
+- 2026-12-18 — Keep Forge CLI 16.2.0. It's already the latest on npm, so the lint fallback can't be fixed by upgrading.
