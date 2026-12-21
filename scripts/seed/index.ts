@@ -4,6 +4,10 @@
 //   npm run seed -- --apply --skip-live   history, pages, repo and pull requests
 //   npm run seed -- --apply               also creates the live incident; run it some minutes later
 //
+// Jira and Confluence: SEED_SITE, SEED_EMAIL, SEED_API_TOKEN.
+// Bitbucket, which can be another account: SEED_BITBUCKET_WORKSPACE, SEED_BITBUCKET_EMAIL,
+// SEED_BITBUCKET_TOKEN, and SEED_BITBUCKET_REPO (default payments-service).
+//
 // Safe to run again: items that already exist are reused. It stops if an OPS project or space
 // exists that this script didn't create, and never edits or deletes anything else.
 import { textToAdf } from '../../src/integrations/adf';
@@ -177,9 +181,11 @@ async function main(): Promise<void> {
   const site = env('SEED_SITE').replace(/\/+$/, '');
   if (!/^https:\/\/[\w-]+\.atlassian\.net$/.test(site)) throw new Error('SEED_SITE must look like https://name.atlassian.net');
   const atlassian = createClient(site, env('SEED_EMAIL'), env('SEED_API_TOKEN'));
-  const bitbucket = createClient('https://api.bitbucket.org/2.0', env('SEED_EMAIL'), env('SEED_BITBUCKET_TOKEN'));
+  const bitbucket = createClient('https://api.bitbucket.org/2.0', env('SEED_BITBUCKET_EMAIL'), env('SEED_BITBUCKET_TOKEN'));
   const repo = `/repositories/${encodeURIComponent(env('SEED_BITBUCKET_WORKSPACE'))}/${encodeURIComponent(process.env.SEED_BITBUCKET_REPO?.trim() || 'payments-service')}`;
-  await bitbucket.get(repo); // Check access before creating anything.
+  // Check both logins before creating anything.
+  await atlassian.get('/rest/api/3/myself');
+  await bitbucket.get(repo);
 
   await ensureProject(atlassian);
   const spaceId = await ensureSpace(atlassian);

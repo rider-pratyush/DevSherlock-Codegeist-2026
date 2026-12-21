@@ -26,10 +26,21 @@ export function createClient(baseUrl: string, email: string, token: string): Cli
     if (!response.ok) throw new HttpError(response.status, `${method} ${path} failed with ${response.status}: ${text.slice(0, 500)}`);
     return (text ? JSON.parse(text) : undefined) as T;
   };
+  // Only reads are retried after a dropped connection: a write may have gone through.
+  const read = async <T>(path: string): Promise<T> => {
+    for (let attempt = 1; ; attempt++) {
+      try {
+        return await send<T>('GET', path);
+      } catch (error) {
+        if (error instanceof HttpError || attempt === 3) throw error;
+        await new Promise((resolve) => setTimeout(resolve, attempt * 1000));
+      }
+    }
+  };
   return {
-    get: (path) => send('GET', path),
+    get: (path) => read(path),
     find: (path) =>
-      send<never>('GET', path).catch((error: unknown) => {
+      read<never>(path).catch((error: unknown) => {
         if (error instanceof HttpError && error.status === 404) return undefined;
         throw error;
       }),
