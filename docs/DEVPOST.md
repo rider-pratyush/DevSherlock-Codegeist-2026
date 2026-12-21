@@ -43,7 +43,7 @@ You can use it from a panel on the Jira issue, from its Rovo agent, or as a read
 
 In our demo, checkout fails with a connection pool timeout. The pool is only where the error shows up. The cause is a new retry
 loop that never closes a bad connection. DevSherlock names that pull request, not the pool, and isn't misled by two other
-changes merged after it. In our live tests, an investigation took 12 to 18 seconds.
+changes merged after it. In our live tests, investigations took 12 to 21 seconds.
 
 ### How we built it
 

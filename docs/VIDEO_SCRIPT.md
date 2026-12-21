@@ -20,7 +20,7 @@ Target: 3:50, and always under 5:00. Record on one-atlas-k1v3j with OPS-5.
 - Delete the `DSDEMO` project and Confluence space, so OPS-5 doesn't show the postmortem and runbook twice.
 - Run OPS-5 once more and read the result. **Match the words at 1:00, 1:40 and 2:05 to what is on screen**, because each run
   differs a little. If the run has no rejected claims, click **Investigate again**.
-- The investigation takes about 12 to 18 seconds. If you cut any of it, don't say "this is real time".
+- The investigation takes about 12 to 21 seconds. If you cut any of it, don't say "this is real time".
 - Turn on secure DNS, set the browser zoom to 125%, close other tabs, turn off notifications, and hide the bookmarks bar.
 - Practise once with a timer. If you run long, cut the 3:10 scene to one sentence. Don't cut the rejected claims.
 
