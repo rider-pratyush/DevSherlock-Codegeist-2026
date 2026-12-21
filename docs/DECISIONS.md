@@ -15,3 +15,8 @@ One line per decision and why.
 - 2026-12-18 — Teamwork Graph stays the source for PR, commit and deploy metadata. The Bitbucket API is used only for diffs and for creating the fix PR, which happens only after approval.
 - 2026-12-18 — Deleted the scaffold's AGENTS.md, which said to use plain JavaScript. CLAUDE.md is the single source of project rules.
 - 2026-12-18 — Keep Forge CLI 16.2.0. It's already the latest on npm, so the lint fallback can't be fixed by upgrading.
+- 2026-12-21 — Scope cut for submission on 22 Dec ~22:00 IST. In: demo seed, engine with one Sonnet call for ranking and hypotheses plus one verifier call, issue panel with one approved write ("Post RCA comment"), `start_investigation` + `get_case`, `rovo:mcp` exposing `get_case`. Out unless everything else is done: Teamwork Graph, Bitbucket PR creation, Opus, backtest.
+- 2026-12-21 — Test on a Forge demo site, because the free dev site has no Rovo. Install with `forge install --demo-site` for Jira and Confluence.
+- 2026-12-21 — LLM claims are parsed with a lenient schema, and `verify` upgrades them to the strict one (at least one evidence ID). One bad claim goes to the rejected list instead of failing the whole response.
+- 2026-12-21 — Seeded root cause: PR "Reduce DB pool timeout and add retry" adds a retry loop that never closes a connection that fails validation, so the pool leaks until it is exhausted. HikariCP is only where the error shows up, which exercises the symptom-vs-source check.
+- 2026-12-21 — Stack-trace line numbers in the seed are computed from the seeded Java files, and `tests/seed.test.ts` runs fingerprint and score on the demo data.
