@@ -7,7 +7,7 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "seed": "tsx scripts/seed/index.ts"
+    "seed": "tsx --dns-result-order=ipv4first scripts/seed/index.ts"
   },
   "dependencies": {
     "@forge/api": "^8.6.1",

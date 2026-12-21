@@ -191,9 +191,13 @@ export const CaseStateSchema = z.object({
   verifierRan: z.boolean().default(false),
   fingerprint: FingerprintSchema.optional(),
   evidence: z.array(EvidenceItemSchema).default([]),
+  /** Change id -> evidence ID. */
+  changeEvidence: z.record(z.string(), EvidenceIdSchema).default({}),
   suspects: z.array(ScoredSuspectSchema).default([]),
   hypotheses: z.array(HypothesisSchema).default([]),
   rejected: z.array(RejectedClaimSchema).default([]),
+  /** Sources that could not be read, so the user knows what the result is missing. */
+  warnings: z.array(z.string()).default([]),
   error: z.string().optional(),
 });
 export type CaseState = z.infer<typeof CaseStateSchema>;

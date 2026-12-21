@@ -27,7 +27,12 @@ export function heuristicHypotheses(input: HypothesisPromptInput): DraftHypothes
   });
 }
 
-export async function hypothesize(input: HypothesisPromptInput, send?: ChatFn): Promise<HypothesisResult> {
+export async function hypothesize(
+  input: HypothesisPromptInput,
+  send?: ChatFn,
+  /** Called just before the verifier call, to report progress. */
+  onVerify?: () => Promise<void>,
+): Promise<HypothesisResult> {
   const suspectIds = input.suspects.map((suspect) => suspect.candidateId);
   let drafts: DraftHypothesis[];
   try {
@@ -40,6 +45,7 @@ export async function hypothesize(input: HypothesisPromptInput, send?: ChatFn): 
 
   const checked = checkEvidenceIds(drafts, input.evidence, suspectIds);
   if (checked.hypotheses.length === 0) return { ...checked, heuristicOnly: false, verifierRan: false };
+  await onVerify?.();
   try {
     const prompt = verifierPrompt({ ...input, hypotheses: checked.hypotheses });
     const verified = applyVerdicts(checked.hypotheses, await askJson(VerifierOutputSchema, prompt, send));
