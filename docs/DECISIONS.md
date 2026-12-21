@@ -30,3 +30,4 @@ One line per decision and why.
 - 2026-12-21 — Jira is the required app and Confluence is optional, so one installation covers both. Atlassian's docs say apps like this can only be listed on the Marketplace as paid apps.
 - 2026-12-21 — "Post RCA comment" claims the case before posting, so double clicks post once. The comment is written as the approving user, and the audit log records approved, done and failed.
 - 2026-12-21 — The seed script prefers IPv4, because IPv6 connections to api.bitbucket.org fail on the developer's network.
+- 2026-12-21 — The Jira site address is read on each call, not kept in a module variable. Forge can reuse one running instance for several sites, so a cached address could put one site's links in another site's results.

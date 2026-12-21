@@ -17,10 +17,11 @@ interface RawIssue {
   };
 }
 
-let siteUrl: string | undefined;
-async function browseUrl(key: string): Promise<string> {
-  siteUrl ??= ((await (await api.asUser().requestJira(route`/rest/api/3/serverInfo`)).json()) as { baseUrl: string }).baseUrl;
-  return `${siteUrl}/browse/${key}`;
+/** Not cached in a module variable: one running instance can serve several sites. */
+async function siteUrl(): Promise<string> {
+  const response = await api.asUser().requestJira(route`/rest/api/3/serverInfo`);
+  if (!response.ok) throw new Error(`Jira returned ${response.status} for its site address`);
+  return ((await response.json()) as { baseUrl: string }).baseUrl;
 }
 
 /** Undefined when the issue doesn't exist or the user can't see it. */
@@ -33,7 +34,7 @@ export async function getIssue(key: string): Promise<IssueDoc | undefined> {
     key: issue.key,
     summary: issue.fields.summary,
     description: adfToText(issue.fields.description),
-    url: await browseUrl(issue.key),
+    url: `${await siteUrl()}/browse/${issue.key}`,
     labels: issue.fields.labels ?? [],
     components: (issue.fields.components ?? []).map((component) => component.name),
     createdAt: issue.fields.created,
@@ -51,15 +52,15 @@ export async function pastIncidents(issueKey: string): Promise<SourceDoc[]> {
   const response = await api.asUser().requestJira(route`/rest/api/3/search/jql?jql=${jql}&fields=summary,description,labels,created,comment&maxResults=30`);
   if (!response.ok) throw new Error(`Jira search returned ${response.status}`);
   const { issues } = (await response.json()) as { issues: RawIssue[] };
-  return Promise.all(
-    issues.map(async (issue) => ({
-      kind: 'incident' as const,
-      title: `${issue.key}: ${issue.fields.summary}`,
-      url: await browseUrl(issue.key),
-      timestamp: issue.fields.created,
-      text: [adfToText(issue.fields.description), ...(issue.fields.comment?.comments ?? []).slice(-2).map((comment) => adfToText(comment.body))].join('\n\n'),
-    })),
-  );
+  if (issues.length === 0) return [];
+  const site = await siteUrl();
+  return issues.map((issue) => ({
+    kind: 'incident' as const,
+    title: `${issue.key}: ${issue.fields.summary}`,
+    url: `${site}/browse/${issue.key}`,
+    timestamp: issue.fields.created,
+    text: [adfToText(issue.fields.description), ...(issue.fields.comment?.comments ?? []).slice(-2).map((comment) => adfToText(comment.body))].join('\n\n'),
+  }));
 }
 
 export async function addComment(issueKey: string, body: AdfDoc): Promise<string> {
