@@ -139,14 +139,13 @@ async function seedRepo(bitbucket: Client, repo: string, values: Record<string, 
   const info = await bitbucket.get<{ mainbranch?: { name: string } | null }>(repo);
   const hasMain = info.mainbranch && (await bitbucket.find(`${repo}/refs/branches/${info.mainbranch.name}`));
   const main = info.mainbranch?.name ?? 'main';
-  if (hasMain) {
-    const readme = await bitbucket.get<{ values: { path: string }[] }>(`${repo}/src/${main}/?pagelen=100`);
-    if (!readme.values.some((entry) => entry.path === 'src')) throw new Error('The repo has commits this script did not create. Use an empty repo.');
-    log(`= Repo branch ${main}`);
-  } else {
-    await commit(baseFiles, 'Initial payments-service', main);
+  const root = hasMain ? (await bitbucket.get<{ values: { path: string }[] }>(`${repo}/src/${main}/?pagelen=100`)).values.map((entry) => entry.path) : [];
+  if (root.includes('src')) log(`= Repo branch ${main}`);
+  // Bitbucket can create a new repo with these two starter files.
+  else if (root.every((path) => ['.gitignore', 'README.md'].includes(path))) {
+    await commit(baseFiles, 'Add payments-service', main);
     log(`+ Repo branch ${main}`);
-  }
+  } else throw new Error('The repo has files this script did not create. Use an empty repo.');
 
   const existing = await bitbucket.get<{ values: PullRequest[] }>(`${repo}/pullrequests?state=OPEN&state=MERGED&pagelen=50`);
   for (const change of changes) await ensureMergedPr(change);
