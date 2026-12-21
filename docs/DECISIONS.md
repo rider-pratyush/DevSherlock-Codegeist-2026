@@ -20,3 +20,7 @@ One line per decision and why.
 - 2026-12-21 — LLM claims are parsed with a lenient schema, and `verify` upgrades them to the strict one (at least one evidence ID). One bad claim goes to the rejected list instead of failing the whole response.
 - 2026-12-21 — Seeded root cause: PR "Reduce DB pool timeout and add retry" adds a retry loop that never closes a connection that fails validation, so the pool leaks until it is exhausted. HikariCP is only where the error shows up, which exercises the symptom-vs-source check.
 - 2026-12-21 — Stack-trace line numbers in the seed are computed from the seeded Java files, and `tests/seed.test.ts` runs fingerprint and score on the demo data.
+- 2026-12-21 — Test site is https://one-atlas-k1v3j.atlassian.net, replacing devsherlock-dev.atlassian.net, which has no Rovo. The seed creates its own OPS project and OPS space and leaves the sample content alone.
+- 2026-12-21 — The demo uses the real PR and ticket numbers (PR #1-#3, OPS-n). No filler items to force #47 or OPS-42.
+- 2026-12-21 — Both LLM calls use `claude-sonnet-5-5`, which Forge LLMs lists as active. If the verifier call fails, the case records `verifierRan: false` and the panel must say so.
+- 2026-12-21 — OPEN: Bitbucket login. Atlassian's docs say apps that collect API tokens don't comply with its cloud app security requirements, so the token settings page is on hold. Proposed replacement: OAuth through Forge `providers.auth`.

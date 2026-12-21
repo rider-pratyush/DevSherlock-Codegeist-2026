@@ -66,7 +66,7 @@ Forge SQL or KVS. The Rovo action / MCP tool `start_investigation` returns a cas
 - Use the forge-skills plugin: `forge-app-builder` for scaffolding, `forge-debugger` when stuck,
   `forge-app-review` and `forge-security-review` before the final deploy.
 - TypeScript, small pure functions, unit tests (vitest) for `fingerprint`, `score`, `verify`.
-- After each phase: `forge lint`, `forge deploy`, smoke test on my dev site, then commit with a
+- After each phase: `forge lint`, `forge deploy`, smoke test on the demo site, then commit with a
   clear message. Tell me what to click to check it.
 - If something is blocked for more than ~30 minutes, stop and report the blocker with 2 options.
 - Keep `docs/DECISIONS.md` updated: one line per decision and why.
@@ -88,4 +88,8 @@ devsherlock/
   tests/
   docs/DECISIONS.md, docs/JUDGES_GUIDE.md
 ```
+Test site: https://one-atlas-k1v3j.atlassian.net (Forge demo site with Rovo; install with `forge install --demo-site`).
+It replaces devsherlock-dev.atlassian.net, which has no Rovo. Leave its sample projects and spaces alone: demo data
+lives only in our own OPS project and OPS Confluence space.
+
 Environment: Windows, Git Bash, project inside OneDrive. If npm/forge fails with EPERM/EBUSY/locked files, stop and ask me to pause OneDrive sync, then delete node_modules and reinstall. Never write secrets to files in this folder.
