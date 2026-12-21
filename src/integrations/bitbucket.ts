@@ -7,14 +7,13 @@ import { inWindow } from '../engine/gather';
 import type { ChangeCandidate, ChangedFile } from '../engine/schemas';
 
 const API = 'https://api.bitbucket.org/2.0';
-const FIELDS = 'values.id,values.title,values.closed_on,values.author.display_name,values.links.html.href,values.links.diff.href';
+const FIELDS = 'values.id,values.title,values.closed_on,values.links.html.href,values.links.diff.href';
 const MAX_DIFFS = 20;
 
 interface PullRequest {
   id: number;
   title: string;
   closed_on: string;
-  author?: { display_name?: string };
   links: { html: { href: string }; diff: { href: string } };
 }
 
@@ -64,7 +63,7 @@ export async function recentChanges(repo: RepoConfig, firstSeen: string, hours: 
       });
       return {
         id: `pr:${repo.repo}:${pr.id}`, kind: 'pr', title: `PR #${pr.id}: ${pr.title}`, url: pr.links.html.href,
-        author: pr.author?.display_name, landedAt: new Date(pr.closed_on).toISOString(), service: repo.service, files,
+        landedAt: new Date(pr.closed_on).toISOString(), service: repo.service, files,
       };
     }),
   );

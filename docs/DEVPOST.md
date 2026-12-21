@@ -1,6 +1,6 @@
 # Devpost submission text
 
-Copy each section into the matching Devpost field. Replace INSTALL_LINK, VIDEO_LINK and REPO_LINK.
+Copy each section into the matching Devpost field. Only VIDEO_LINK is left to replace.
 
 ## Project name
 
@@ -15,8 +15,6 @@ From production incident to root cause, with receipts.
 - Category: **Apps for Software Teams**
 - Bonus: **Best Agents** (Rovo agent, three skills and two actions)
 - Bonus: **Best app with Atlassian MCP** (`rovo:mcp` server)
-
-Don't select Teamwork Graph. DevSherlock doesn't use it.
 
 ## About the project
 
@@ -45,18 +43,23 @@ In our demo, checkout fails with a connection pool timeout. The pool is only whe
 loop that never closes a bad connection. DevSherlock names that pull request, not the pool, and isn't misled by two other
 changes merged after it. In our live tests, investigations took 12 to 21 seconds.
 
+### How it meets the Forge requirement
+
+DevSherlock is built entirely on Atlassian Forge and works with Jira, Confluence, Bitbucket and Rovo.
+
+- **Jira:** an issue panel and an admin page (`jira:issuePanel`, `jira:adminPage`), built with UI Kit. It reads incidents and posts
+  the approved comment.
+- **Confluence:** finds postmortems and runbooks to use as evidence.
+- **Bitbucket:** reads merged pull requests and their diffs from our public demo repo.
+- **Rovo agent:** `rovo:agent` with two actions, and three `rovo:skill` playbooks for investigating, finding similar incidents
+  and drafting a postmortem.
+- **MCP:** `rovo:mcp` exposes `get_case` as a read-only tool to Rovo Studio and MCP clients.
+- **AI:** Forge LLMs with Claude Sonnet, so there are no external AI keys.
+- **Background work and storage:** Forge async events, with progress saved after each step in Forge key-value storage.
+
 ### How we built it
 
-DevSherlock is a TypeScript app built entirely on Atlassian Forge.
-
-- **Jira issue panel and admin page:** UI Kit
-- **Rovo:** `rovo:agent` with two actions, and three `rovo:skill` playbooks for investigating, finding similar incidents and
-  drafting a postmortem
-- **MCP:** `rovo:mcp` exposes `get_case` to Rovo Studio and MCP clients
-- **AI:** Forge LLMs with Claude Sonnet, so there are no external AI keys
-- **Background work:** Forge async events, with progress saved after each step in Forge key-value storage
-
-Plain code does the searching and scoring, so the AI only sees a short list of suspects, diffs and evidence snippets. Its replies
+DevSherlock is written in TypeScript. Plain code does the searching and scoring, so the AI only sees a short list of suspects, diffs and evidence snippets. Its replies
 must match a strict schema, and code confirms that every cited evidence ID exists. If the AI ranking fails, DevSherlock falls
 back to the scores and says so.
 
@@ -92,20 +95,38 @@ useful when people can see what it removed.
 
 atlassian-forge, typescript, ui-kit, react, rovo, mcp, forge-llm, claude, jira, confluence, bitbucket, zod, vitest
 
-## Try it out
+## Links
 
-- Install: INSTALL_LINK
-- Code: REPO_LINK
 - Video: VIDEO_LINK
+- Install:
 
-## Testing instructions
+```text
+https://developer.atlassian.com/console/install/5d1337ce-62f5-4848-8ee0-b41e55e7f770?signature=AYABeNG0pvn3tlBWfwJhOjwqjBkAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB337cKxFRax3w2GJflUU3IwAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDE1QzpZzlu%2BZiawB7wIBEIA7RdzUyP5APddVj7tOv72VwWyB7c12diJPPQ6X8AuL6S7qZBeN3wR1AME40SmyD0eVbm%2FlDkDyGk3SalkAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgHVNWBuT7EU2eSCKvT6OVPrAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMOCwMSHsHaBs%2BNFhxAgEQgDuk7I88jrIvCFdGSSzyE6KtEPskQ89G04BFmLqMAMwNi5CD2CnkfDTTp5KO8JqfqYVwkD053CzjHn6JkgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAVggQ%2BA9EvU6OO6MdH3sZ8QAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAw9Gb91Ma7j7eirM%2BwCARCAOwj0DN2LYmtbLjBBJuF%2F0hEOUlcmPtDQXcKu8a148TEXtZren%2F2WzKA6GtI%2FWw7YoqvCLhfrVGoNBP3lAgAAAAAMAAAQAAAAAAAAAAAAAAAAALL3ZPGNTog0paaXrIvF8pb%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADLDwB8hAdNJ3wVhCnyE8Wwi6SgkNSsFT41ieKp3b0Zt7RJku6o6CCQQXA0QA7oQ2queENZBiYFkuJReKt%2F9H9ek3Rw%3D&product=jira&product=confluence
+```
 
-1. Open INSTALL_LINK as a Jira admin. Install DevSherlock in Jira and connect it to Confluence.
-2. In Jira, open **⚙ > Marketplace apps > DevSherlock** and click **Load demo data**. This creates a new demo project and space.
-3. Open the live incident it links to. Under the title, click **+** or **Apps**, choose **DevSherlock**, then click **Investigate**.
-4. Check hypothesis 1, its evidence links and the rejected claims, then click **Post RCA comment**.
-5. On a site with Rovo, ask the DevSherlock agent "What did you find for OPS-5?", using your incident's key.
+## Setup and testing instructions
 
-No Bitbucket account is needed. The full guide, including Rovo Studio and MCP setup, is in `docs/JUDGES_GUIDE.md`.
+You need an Atlassian Cloud site with Jira and Confluence where you are an admin. You don't need a Bitbucket account.
+
+1. **Install.** Open the install link, choose your site, and install DevSherlock in both Jira and Confluence.
+2. **Load the demo data.** In Jira, open **⚙ > Marketplace apps > DevSherlock** and click **Load demo data**. Allow access if asked.
+   This creates a new demo project and Confluence space, and doesn't change existing ones.
+3. **Investigate.** Open the live incident it links to. Under the title, click **+** or **Apps** and choose **DevSherlock**. The panel
+   opens above **Activity**. Click **Investigate**. It usually takes less than a minute.
+4. **Check the result.** Hypothesis 1 should blame PR #1, "Reduce DB pool timeout and add retry". Open its evidence links and the
+   rejected claims. Results vary a little between runs, so there may be no rejected claims.
+5. **Approve.** Click **Post RCA comment**. One comment is added to the issue in your name.
+
+These steps need a site with Rovo turned on, such as a Forge demo site. OPS-5 stands for your incident's key.
+
+6. **Rovo agent.** Click **Ask Rovo**, pick **DevSherlock**, and ask "What did you find for OPS-5?"
+7. **MCP tool in Rovo Studio.** In the agent selector, choose **Create agent** and skip to the manual step. Under **Tools**, choose
+   **Add tools**, open **Connected apps**, pick DevSherlock and add **Get investigation case**. Publish the agent and ask it "Get
+   the DevSherlock case for OPS-5".
+8. **Optional: other MCP clients.** In Atlassian Administration, open **Apps > Sites > your site > Connected apps > DevSherlock** and
+   turn on the tool. Then connect the client to `https://mcp.atlassian.com/forge/5d1337ce-62f5-4848-8ee0-b41e55e7f770`.
+
+If the panel or admin page stays grey, your network may block the address that serves Forge apps. Turn on secure DNS in your
+browser or try another network. If loading the demo data stops, click the button again and it continues.
 
 App ID: `5d1337ce-62f5-4848-8ee0-b41e55e7f770`

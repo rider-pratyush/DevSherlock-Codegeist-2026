@@ -73,7 +73,7 @@ export function changeEvidence(existing: EvidenceItem[], changes: ChangeCandidat
   const next = Math.max(0, ...existing.map((item) => Number(item.id.slice(1)))) + 1;
   const items = changes.map((change, index): EvidenceItem => ({
     id: `E${next + index}`, kind: 'change', title: change.title, url: change.url, timestamp: change.landedAt,
-    snippet: `Merged ${change.landedAt}${change.author ? ` by ${change.author}` : ''}. Files: ${change.files.map((file) => file.path).join(', ') || 'unknown'}`,
+    snippet: `Merged ${change.landedAt}. Files: ${change.files.map((file) => file.path).join(', ') || 'unknown'}`,
   }));
   return { items, byChange: Object.fromEntries(changes.map((change, index) => [change.id, items[index]!.id])) };
 }

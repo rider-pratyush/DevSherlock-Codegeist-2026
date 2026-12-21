@@ -77,7 +77,6 @@ export const ChangeCandidateSchema = z.object({
   kind: z.enum(['pr', 'commit']),
   title: z.string(),
   url: z.string(),
-  author: z.string().optional(),
   /** When the change landed (merge or commit time), ISO 8601. */
   landedAt: z.string(),
   service: z.string().optional(),

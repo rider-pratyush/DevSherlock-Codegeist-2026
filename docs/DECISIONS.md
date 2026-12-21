@@ -35,3 +35,4 @@ One line per decision and why.
 - 2026-12-22 — Loading the demo data needs extra scopes: manage:jira-configuration (create a project), write:confluence-space, write:page:confluence, and read/write:label:confluence. They are used only by that button.
 - 2026-12-22 — The loader does one step per call, because a resolver may run for only 25 seconds. Progress is saved after each step.
 - 2026-12-22 — The loaded incident always says it was first seen at 17:00 UTC on 2026-12-21, just after the demo pull requests were merged. With today's date, the 72-hour window would miss them from 24 December on.
+- 2026-12-22 — Bitbucket author names are no longer read, stored, shown or sent to the AI. Account IDs stay in the audit log, which has to say who approved a write.
