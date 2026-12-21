@@ -77,6 +77,7 @@ export async function runInvestigation(caseId: string): Promise<void> {
   const state = await loadCase(caseId);
   // Queue events can be delivered twice; only a queued case starts.
   if (!state || state.status !== 'queued') return;
+  const started = Date.now();
   try {
     const fp = state.fingerprint!;
     const firstSeen = fp.firstSeen ?? state.createdAt;
@@ -117,6 +118,11 @@ export async function runInvestigation(caseId: string): Promise<void> {
     }
     state.status = 'done';
     await saveCase(state);
+    console.log(
+      `Investigation ${caseId} done in ${Math.round((Date.now() - started) / 1000)} s: ${state.evidence.length} evidence, ` +
+        `${state.suspects.length} suspects, ${state.hypotheses.length} hypotheses, ${state.rejected.length} rejected, ` +
+        `heuristicOnly ${state.heuristicOnly}, verifierRan ${state.verifierRan}`,
+    );
   } catch (error) {
     console.error(`Investigation ${caseId} failed: ${reason(error)}`);
     state.status = 'failed';

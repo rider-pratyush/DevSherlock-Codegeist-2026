@@ -1,6 +1,6 @@
 // Forge LLM calls that must return JSON matching a schema: one retry, then the caller falls back.
 import { chat } from '@forge/llm';
-import type { z } from 'zod';
+import { z } from 'zod';
 import type { PromptMessages } from '../engine/prompts';
 
 export const SONNET = 'claude-sonnet-5-5';
@@ -15,6 +15,15 @@ export const forgeChat: ChatFn = async (messages) => {
   const content = response.choices[0]?.message.content ?? '';
   return typeof content === 'string' ? content : content.map((part) => part.text).join('');
 };
+
+/** Describes a failed call for the logs. Leaves out reply text, which could quote incident content. */
+export function describeLlmError(error: unknown): string {
+  if (error instanceof z.ZodError) return `invalid reply: ${error.issues.slice(0, 5).map((issue) => `${issue.path.join('.')} ${issue.code}`).join(', ')}`;
+  if (error instanceof SyntaxError) return 'invalid reply: broken JSON';
+  if (!(error instanceof Error)) return 'unknown error';
+  const { status, code } = error as { status?: number; code?: string };
+  return [error.name, status, code, error.message.slice(0, 300)].filter(Boolean).join(' ');
+}
 
 export function extractJson(text: string): unknown {
   const start = text.indexOf('{');

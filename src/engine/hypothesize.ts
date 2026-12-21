@@ -1,5 +1,5 @@
 // Steps 4-6: one call ranks suspects and writes hypotheses, then code and a second call verify them.
-import { askJson, type ChatFn } from '../integrations/llm';
+import { askJson, describeLlmError, type ChatFn } from '../integrations/llm';
 import { hypothesisPrompt, verifierPrompt, type HypothesisPromptInput } from './prompts';
 import { RankingOutputSchema, VerifierOutputSchema, type DraftHypothesis } from './schemas';
 import { applyVerdicts, checkEvidenceIds, type VerifyResult } from './verify';
@@ -38,7 +38,7 @@ export async function hypothesize(
   try {
     drafts = (await askJson(RankingOutputSchema, hypothesisPrompt(input), send)).hypotheses;
   } catch (error) {
-    console.error('Hypothesis call failed, using the heuristic ranking:', error instanceof Error ? error.name : 'unknown');
+    console.error('Hypothesis call failed, using the heuristic ranking:', describeLlmError(error));
     const checked = checkEvidenceIds(heuristicHypotheses(input), input.evidence, suspectIds);
     return { ...checked, heuristicOnly: true, verifierRan: false };
   }
@@ -56,7 +56,7 @@ export async function hypothesize(
       verifierRan: true,
     };
   } catch (error) {
-    console.error('Verifier call failed, only evidence IDs were checked:', error instanceof Error ? error.name : 'unknown');
+    console.error('Verifier call failed, only evidence IDs were checked:', describeLlmError(error));
     return { ...checked, heuristicOnly: false, verifierRan: false };
   }
 }
