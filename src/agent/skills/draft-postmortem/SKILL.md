@@ -6,8 +6,8 @@ allowed-tools: get_case
 
 # Draft a postmortem
 
-Spike stub. The full template arrives in a later phase.
-
-1. Use `get_case` to read the case results.
-2. Draft sections: summary, impact, timeline, root cause, fix, follow-ups. Cite evidence IDs for every finding.
-3. Present it as a draft. Do not publish it anywhere.
+1. Call `get_case` with the case ID or the Jira issue key. If there is no finished case, say so and stop. Don't draft without results.
+2. Draft these sections: Summary, Impact, Timeline, Root cause, Fix, Follow-ups.
+3. Use only facts from the case, and cite evidence IDs as links. Where the case has no answer, write "To be confirmed".
+4. Keep it blameless: describe the change and the system, not the person who made the change.
+5. Say that this is a draft. Don't publish it anywhere.

@@ -4,6 +4,11 @@ app:
     name: nodejs26.x
     memoryMB: 256
     architecture: arm64
+  compatibility:
+    jira:
+      required: true
+    confluence:
+      required: false
   # Discovery metadata for rovo:skill / rovo:mcp (required from 2027-01-05).
   rovo:
     tag: sherlock
@@ -23,6 +28,7 @@ modules:
         - Investigate this incident
         - What changed before this incident started?
       actions:
+        - start_investigation
         - get_case
       skills:
         - investigate-change-incident
@@ -35,10 +41,14 @@ modules:
         dir: src/agent/skills/investigate-change-incident
       dependencies:
         tools:
+          - start_investigation
           - get_case
     - key: find-similar-incidents
       source:
         dir: src/agent/skills/find-similar-incidents
+      dependencies:
+        tools:
+          - get_case
     - key: draft-postmortem
       source:
         dir: src/agent/skills/draft-postmortem
@@ -54,19 +64,48 @@ modules:
         - get_case
 
   action:
+    - key: start_investigation
+      name: Start incident investigation
+      function: start-investigation-fn
+      actionVerb: TRIGGER
+      description: |
+        Start a DevSherlock investigation of a production incident filed in Jira. Returns a case ID within
+        seconds while the investigation runs in the background. It does not change the Jira issue.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: The Jira issue key of the incident, for example OPS-5. Use the issue being viewed if there is one.
     - key: get_case
       name: Get investigation case
       function: get-case-fn
       actionVerb: GET
       description: |
-        Return the status and results of a DevSherlock investigation case: progress, ranked suspect
-        changes, hypotheses with cited evidence IDs, and rejected claims.
+        Return the status and results of a DevSherlock investigation: progress, ranked suspect changes,
+        hypotheses with cited evidence and links, a suggested fix, and rejected claims.
+        Give either the case ID or the Jira issue key.
       inputs:
         caseId:
           title: Case ID
           type: string
-          required: true
+          required: false
           description: The case ID returned when the investigation was started.
+        issueKey:
+          title: Issue key
+          type: string
+          required: false
+          description: The Jira issue key of the incident. Returns its latest investigation.
+
+  llm:
+    - key: devsherlock-llm
+      model:
+        - claude
+
+  consumer:
+    - key: investigation-consumer
+      queue: investigations
+      function: investigate-fn
 
   jira:issuePanel:
     - key: devsherlock-panel
@@ -78,6 +117,11 @@ modules:
       icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
 
   function:
+    - key: start-investigation-fn
+      handler: actions/startInvestigation.handler
+    - key: investigate-fn
+      handler: queue/investigate.handler
+      timeoutSeconds: 600
     - key: get-case-fn
       handler: actions/getCase.handler
     - key: panel-resolver
@@ -90,4 +134,14 @@ resources:
     path: src/agent/prompts
 
 permissions:
-  scopes: []
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - search:confluence
+    - read:page:confluence
+    - storage:app
+  external:
+    fetch:
+      backend:
+        - address: api.bitbucket.org
+          inScopeEUD: false
