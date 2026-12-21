@@ -6,7 +6,8 @@
   "license": "UNLICENSED",
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "seed": "tsx scripts/seed/index.ts"
   },
   "dependencies": {
     "@forge/api": "^8.6.1",
