@@ -187,6 +187,8 @@ export const CaseStateSchema = z.object({
   updatedAt: z.string(),
   /** True when the LLM step failed and results come from the heuristic score alone. */
   heuristicOnly: z.boolean().default(false),
+  /** False until the verifier call has checked the claims; the panel must say so. */
+  verifierRan: z.boolean().default(false),
   fingerprint: FingerprintSchema.optional(),
   evidence: z.array(EvidenceItemSchema).default([]),
   suspects: z.array(ScoredSuspectSchema).default([]),
