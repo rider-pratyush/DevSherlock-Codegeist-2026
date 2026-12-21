@@ -44,16 +44,16 @@ export const confirmRcaPost = (caseId: string, post: RcaPost) => kvs.set(rcaKey(
 export const releaseRcaPost = (caseId: string) => kvs.delete(rcaKey(caseId));
 
 export interface AuditEntry {
-  action: 'post-rca-comment';
+  action: 'post-rca-comment' | 'load-demo-data';
   outcome: 'approved' | 'done' | 'failed';
   by: string;
-  issueKey: string;
-  caseId: string;
+  issueKey?: string;
+  caseId?: string;
   detail?: string;
 }
 
 /** Who, what and when for every write to Atlassian products. */
 export async function audit(entry: AuditEntry): Promise<void> {
   const at = new Date().toISOString();
-  await kvs.set(`audit:${at}:${entry.caseId}:${entry.outcome}`, JSON.parse(JSON.stringify({ ...entry, at })));
+  await kvs.set(`audit:${at}:${entry.caseId ?? entry.action}:${entry.outcome}`, JSON.parse(JSON.stringify({ ...entry, at })));
 }

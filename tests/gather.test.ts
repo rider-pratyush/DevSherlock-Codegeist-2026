@@ -1,8 +1,8 @@
 import { createTwoFilesPatch } from 'diff';
 import { describe, expect, it } from 'vitest';
-import { pages } from '../scripts/seed/data/confluence';
-import { issues } from '../scripts/seed/data/jira';
-import { baseFiles, changes } from '../scripts/seed/data/repo';
+import { pages } from '../src/demo/data/confluence';
+import { issues } from '../src/demo/data/jira';
+import { baseFiles, changes } from '../src/demo/data/repo';
 import { parseDiff } from '../src/engine/diff';
 import { fingerprint } from '../src/engine/fingerprint';
 import { changeEvidence, inWindow, mostSimilar, siteEvidence, type IssueDoc, type SourceDoc } from '../src/engine/gather';

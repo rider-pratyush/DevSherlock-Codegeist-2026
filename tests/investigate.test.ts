@@ -1,8 +1,8 @@
 // End-to-end run on the seeded incident with Forge, Jira, Confluence, Bitbucket and the LLM faked.
 import { structuredPatch } from 'diff';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { issues } from '../scripts/seed/data/jira';
-import { baseFiles, changes as seedChanges } from '../scripts/seed/data/repo';
+import { issues } from '../src/demo/data/jira';
+import { baseFiles, changes as seedChanges } from '../src/demo/data/repo';
 
 const store = new Map<string, unknown>();
 const pushed: { body: { caseId: string } }[] = [];

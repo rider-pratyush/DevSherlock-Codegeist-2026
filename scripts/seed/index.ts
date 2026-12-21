@@ -12,10 +12,10 @@
 // exists that this script didn't create, and never edits or deletes anything else.
 import { textToAdf } from '../../src/integrations/adf';
 import { createClient, type Client } from './http';
-import { pages, space } from './data/confluence';
-import { issues, project, type SeedIssue } from './data/jira';
-import { render } from './data/render';
-import { baseFiles, changes, type SeedChange } from './data/repo';
+import { pages, space } from '../../src/demo/data/confluence';
+import { issues, project, type SeedIssue } from '../../src/demo/data/jira';
+import { render } from '../../src/demo/data/render';
+import { baseFiles, changes, type SeedChange } from '../../src/demo/data/repo';
 
 const apply = process.argv.includes('--apply');
 const skipLive = process.argv.includes('--skip-live');

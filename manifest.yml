@@ -116,6 +116,14 @@ modules:
       title: DevSherlock
       icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
 
+  jira:adminPage:
+    - key: devsherlock-admin
+      resource: admin
+      render: native
+      resolver:
+        function: admin-resolver
+      title: DevSherlock
+
   function:
     - key: start-investigation-fn
       handler: actions/startInvestigation.handler
@@ -126,10 +134,14 @@ modules:
       handler: actions/getCase.handler
     - key: panel-resolver
       handler: resolvers/panel.handler
+    - key: admin-resolver
+      handler: resolvers/admin.handler
 
 resources:
   - key: panel
     path: src/frontend/index.tsx
+  - key: admin
+    path: src/frontend/admin.tsx
   - key: agent-prompts
     path: src/agent/prompts
 
@@ -139,6 +151,12 @@ permissions:
     - write:jira-work
     - search:confluence
     - read:page:confluence
+    # Only for "Load demo data" on the admin page, which runs as the admin who clicks it.
+    - manage:jira-configuration
+    - write:confluence-space
+    - write:page:confluence
+    - read:label:confluence
+    - write:label:confluence
     - storage:app
   external:
     fetch:

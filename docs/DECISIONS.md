@@ -31,3 +31,7 @@ One line per decision and why.
 - 2026-12-21 — "Post RCA comment" claims the case before posting, so double clicks post once. The comment is written as the approving user, and the audit log records approved, done and failed.
 - 2026-12-21 — The seed script prefers IPv4, because IPv6 connections to api.bitbucket.org fail on the developer's network.
 - 2026-12-21 — The Jira site address is read on each call, not kept in a module variable. Forge can reuse one running instance for several sites, so a cached address could put one site's links in another site's results.
+- 2026-12-22 — Judges install from the distribution link and click "Load demo data" on the Jira admin page. It creates a new project and space (OPS, or DSDEMO if OPS is taken) as the admin who clicks, and never changes existing ones. The Bitbucket repo stays the public pratyush-devsherlock/payments-service.
+- 2026-12-22 — Loading the demo data needs extra scopes: manage:jira-configuration (create a project), write:confluence-space, write:page:confluence, and read/write:label:confluence. They are used only by that button.
+- 2026-12-22 — The loader does one step per call, because a resolver may run for only 25 seconds. Progress is saved after each step.
+- 2026-12-22 — The loaded incident always says it was first seen at 17:00 UTC on 2026-12-21, just after the demo pull requests were merged. With today's date, the 72-hour window would miss them from 24 December on.

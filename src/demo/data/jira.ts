@@ -1,12 +1,17 @@
-// Jira issues for the demo OPS project. Text is plain; the seed script converts it to ADF.
+// Jira issues for the demo OPS project. Text is plain; converted to ADF when it is created.
 import { lineOf, mergedFiles, paths } from './repo';
 
 export const project = { key: 'OPS', name: 'Payments Operations' } as const;
+/**
+ * The demo pull requests were merged at 16:18 UTC on 2026-12-21, and only changes from the 72 hours before
+ * an incident are suspects. So the incident keeps this time, whenever the demo data is loaded.
+ */
+export const DEMO_FIRST_SEEN = '2026-12-21T17:00:00.000Z';
 export const service = 'payments-service';
 
 export interface SeedIssue {
   key: 'live-checkout-500s' | 'past-pool-exhaustion' | 'past-tls-expiry' | 'past-invoice-oom' | 'change-db-pool';
-  /** Preferred issue type; the seed script falls back to Task if the project lacks it. */
+  /** Preferred issue type; falls back to Task if the project lacks it. */
   issueType: 'Bug' | 'Task';
   summary: string;
   labels: string[];

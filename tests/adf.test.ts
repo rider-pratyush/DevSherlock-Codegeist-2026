@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { issues } from '../scripts/seed/data/jira';
+import { issues } from '../src/demo/data/jira';
 import { fingerprint } from '../src/engine/fingerprint';
 import { adfToText, textToAdf } from '../src/integrations/adf';
 

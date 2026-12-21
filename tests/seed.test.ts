@@ -1,10 +1,10 @@
 // Runs the no-LLM engine steps on the demo data, so a content edit can't quietly break the demo.
 import { structuredPatch } from 'diff';
 import { describe, expect, it } from 'vitest';
-import { baseFiles, changes, mergedFiles, rootCauseChange } from '../scripts/seed/data/repo';
-import { issues, service } from '../scripts/seed/data/jira';
-import { pages } from '../scripts/seed/data/confluence';
-import { render } from '../scripts/seed/data/render';
+import { baseFiles, changes, mergedFiles, rootCauseChange } from '../src/demo/data/repo';
+import { issues, service } from '../src/demo/data/jira';
+import { pages } from '../src/demo/data/confluence';
+import { render } from '../src/demo/data/render';
 import { fingerprint } from '../src/engine/fingerprint';
 import { scoreCandidates } from '../src/engine/score';
 import type { ChangeCandidate } from '../src/engine/schemas';
