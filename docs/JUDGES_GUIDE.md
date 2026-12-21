@@ -3,8 +3,8 @@
 DevSherlock investigates a production incident filed in Jira. It finds the change that most likely caused it and shows
 the evidence for every claim. This guide takes about 10 minutes.
 
-**You need** an Atlassian Cloud site where you are a Jira admin. Confluence and Rovo on the same site let you try
-everything. You don't need a Bitbucket account: the app reads our public demo repo,
+**You need** an Atlassian Cloud site where you are a Jira admin. Add Confluence to see the postmortem and runbook used as
+evidence. Steps 5 and 6 need a site with Rovo turned on, such as a Forge demo site; steps 1 to 4 work without it. You don't need a Bitbucket account: the app reads our public demo repo,
 [payments-service](https://bitbucket.org/pratyush-devsherlock/payments-service).
 
 ## 1. Install
@@ -16,7 +16,7 @@ The app asks for permission to create projects, spaces and pages. Only the **Loa
 
 ## 2. Load the demo data
 
-1. In Jira, open **Settings > Apps** and choose **DevSherlock** in the sidebar.
+1. In Jira, open the settings menu (**⚙**), choose **Marketplace apps**, then **DevSherlock** in the sidebar.
 2. Click **Load demo data**. If Atlassian asks for access, allow it.
 3. When it finishes, click the link to the live incident.
 
@@ -41,14 +41,14 @@ What to look for:
 Click **Post RCA comment**. DevSherlock adds the root cause, evidence links and suggested fix as a comment from you. An
 investigation never changes anything in Jira, Confluence or Bitbucket until you click this button.
 
-## 5. Ask Rovo
+## 5. Ask Rovo (needs a Rovo-enabled site)
 
 1. Click **Ask Rovo** and pick the **DevSherlock** agent.
 2. Ask "What did you find for OPS-5?", using your incident's key. The answer should match the panel.
 
 You can also ask it to "Investigate OPS-5" to start a new run.
 
-## 6. Use it as a tool in Rovo Studio
+## 6. Use it as a tool in Rovo Studio (needs a Rovo-enabled site)
 
 1. In the Rovo side panel, open the agent selector and choose **Create agent**, then skip to the manual step.
 2. Under **Tools**, choose **Add tools**. In **Connected apps**, pick DevSherlock and add **Get investigation case**.
