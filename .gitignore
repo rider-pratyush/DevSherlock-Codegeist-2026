@@ -6,3 +6,18 @@ node_modules/
 # Local-only settings and secrets
 .claude/settings.local.json
 .env*
+
+# Build output, logs and local tool output
+out/
+dist/
+coverage/
+*.log
+security-audit-artifacts/
+
+# Local credential files
+.npmrc
+.netrc
+*.pem
+*.key
+*.p12
+credentials*.json
