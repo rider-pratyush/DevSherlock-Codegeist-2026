@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-labelledby="title desc">
+  <title id="title">DevSherlock</title>
+  <desc id="desc">From production incident to root cause, with receipts. A magnifier scans a stack trace, passes the symptom in the connection pool and stops on the source: RetryingConnectionProvider.acquire.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1220"/>
+      <stop offset="1" stop-color="#16244A"/>
+    </linearGradient>
+    <clipPath id="typing">
+      <rect class="type" x="620" y="128" width="560" height="34"/>
+    </clipPath>
+  </defs>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace; }
+    .caret { opacity: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .caret  { opacity: 1; }
+      .type   { animation: type 2.2s steps(55) .3s both; }
+      .caret  { animation: caret 2.2s steps(55) .3s both, blink 1s step-end 2.5s infinite; }
+      .lens   { animation: lens 8s ease-in-out infinite both; }
+      .symptom{ animation: symptom 8s ease-in-out infinite both; }
+      .source { animation: source 8s ease-in-out infinite both; }
+      .chip1  { animation: chip1 8s ease-out infinite both; }
+      .chip2  { animation: chip2 8s ease-out infinite both; }
+      .chip3  { animation: chip3 8s ease-out infinite both; }
+    }
+    @keyframes type  { from { width: 0; } to { width: 560px; } }
+    @keyframes caret { from { transform: translateX(0); } to { transform: translateX(548px); } }
+    @keyframes blink { 50% { opacity: 0; } }
+    @keyframes lens {
+      0%   { transform: translate(0, 0);    opacity: 0; }
+      6%   { transform: translate(0, 0);    opacity: 1; }
+      18%  { transform: translate(0, 0);    opacity: 1; }
+      30%  { transform: translate(0, 36px); opacity: 1; }
+      40%  { transform: translate(0, 72px); opacity: 1; }
+      86%  { transform: translate(0, 72px); opacity: 1; }
+      94%  { transform: translate(0, 72px); opacity: 0; }
+      100% { transform: translate(0, 0);    opacity: 0; }
+    }
+    @keyframes symptom { 0%, 10% { opacity: 0; } 16%, 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes source  { 0%, 40% { opacity: 0; } 46%, 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes chip1 { 0%, 48% { opacity: 0; transform: translateY(8px); } 54%, 88% { opacity: 1; transform: none; } 95%, 100% { opacity: 0; } }
+    @keyframes chip2 { 0%, 56% { opacity: 0; transform: translateY(8px); } 62%, 88% { opacity: 1; transform: none; } 95%, 100% { opacity: 0; } }
+    @keyframes chip3 { 0%, 64% { opacity: 0; transform: translateY(8px); } 70%, 88% { opacity: 1; transform: none; } 95%, 100% { opacity: 0; } }
+  </style>
+
+  <rect width="1200" height="340" rx="18" fill="url(#bg)"/>
+
+  <!-- Incident card with the stack trace -->
+  <rect x="32" y="32" width="548" height="276" rx="12" fill="#111A2E" stroke="#24324F"/>
+  <circle cx="54" cy="56" r="5" fill="#FF5630"/>
+  <circle cx="72" cy="56" r="5" fill="#FFAB00"/>
+  <circle cx="90" cy="56" r="5" fill="#36B37E"/>
+  <text x="110" y="61" class="sans" font-size="14" fill="#8A9BB8">OPS-5 · Checkout 500s: HikariPool connection timeout</text>
+
+  <!-- Highlights (behind the text) -->
+  <g class="symptom">
+    <rect x="44" y="119" width="524" height="26" rx="5" fill="#8A9BB8" fill-opacity=".14"/>
+    <rect x="478" y="122" width="82" height="20" rx="10" fill="#2A3654"/>
+    <text x="519" y="136" class="sans" font-size="12" font-weight="600" fill="#B8C4D9" text-anchor="middle">symptom</text>
+  </g>
+  <g class="source">
+    <rect x="44" y="191" width="524" height="26" rx="5" fill="#FFAB00" fill-opacity=".18" stroke="#FFAB00" stroke-opacity=".6"/>
+    <rect x="478" y="194" width="82" height="20" rx="10" fill="#FFAB00"/>
+    <text x="519" y="208" class="sans" font-size="12" font-weight="700" fill="#172B4D" text-anchor="middle">source</text>
+  </g>
+
+  <g class="mono" font-size="15">
+    <text x="56" y="100" fill="#FF7452">SQLTransientConnectionException</text>
+    <text x="56" y="137" fill="#C9D4E5">  at HikariPool.getConnection</text>
+    <text x="56" y="173" fill="#C9D4E5">  at HikariDataSource.getConnection</text>
+    <text x="56" y="209" fill="#F4F5F7" font-weight="700">  at RetryingConnectionProvider.acquire</text>
+    <text x="56" y="245" fill="#C9D4E5">  at CheckoutRepository.saveOrder</text>
+    <text x="56" y="281" fill="#C9D4E5">  at CheckoutService.placeOrder</text>
+  </g>
+
+  <!-- Magnifier -->
+  <g class="lens">
+    <circle cx="410" cy="132" r="24" fill="#4C9AFF" fill-opacity=".10" stroke="#4C9AFF" stroke-width="3"/>
+    <line x1="427" y1="149" x2="446" y2="168" stroke="#4C9AFF" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <!-- Title and tagline -->
+  <text x="620" y="108" class="sans" font-size="58" font-weight="800" fill="#FFFFFF" letter-spacing="-1">DevSherlock</text>
+  <g clip-path="url(#typing)">
+    <text x="620" y="152" class="sans" font-size="22" fill="#C9D4E5">From production incident to root cause, with receipts.</text>
+  </g>
+  <rect class="caret" x="622" y="133" width="2" height="25" fill="#4C9AFF"/>
+
+  <!-- Findings -->
+  <g class="chip1">
+    <rect x="620" y="186" width="500" height="36" rx="18" fill="#0C2D5C" stroke="#4C9AFF"/>
+    <text x="640" y="209" class="sans" font-size="15" fill="#DEEBFF"><tspan font-weight="700">#1 suspect</tspan>  PR #1 · Reduce DB pool timeout and add retry</text>
+  </g>
+  <g class="chip2">
+    <rect x="620" y="234" width="252" height="36" rx="18" fill="#0F3A2B" stroke="#36B37E"/>
+    <text x="640" y="257" class="sans" font-size="15" fill="#ABF5D1">✓ Every claim cites evidence</text>
+  </g>
+  <g class="chip3">
+    <rect x="884" y="234" width="236" height="36" rx="18" fill="#4A1A12" stroke="#FF5630"/>
+    <text x="904" y="257" class="sans" font-size="15" fill="#FFBDAD">✗ Rejected claims shown</text>
+  </g>
+
+  <text x="620" y="300" class="sans" font-size="14" fill="#8A9BB8">Jira · Confluence · Bitbucket · Rovo agent · MCP · built on Atlassian Forge</text>
+</svg>

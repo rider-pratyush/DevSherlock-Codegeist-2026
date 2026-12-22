@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="250" viewBox="0 0 1200 250" role="img" aria-labelledby="title desc">
+  <title id="title">How DevSherlock investigates</title>
+  <desc id="desc">Seven steps light up in turn: fingerprint, gather evidence, score suspects, hypothesize, verify, remediate, and a person approves before anything is written. Claims that fail verification go to a rejected list that is shown, not hidden.</desc>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .box  { fill: #111A2E; stroke: #2A3A5C; stroke-width: 1.5; }
+    .name { fill: #F4F5F7; font-size: 16px; font-weight: 700; }
+    .note { fill: #8A9BB8; font-size: 13px; }
+    @media (prefers-reduced-motion: no-preference) {
+      .step .box { animation: lit 7s ease-out infinite; }
+      .s1 .box { animation-delay: 0s; }
+      .s2 .box { animation-delay: .8s; }
+      .s3 .box { animation-delay: 1.6s; }
+      .s4 .box { animation-delay: 2.4s; }
+      .s5 .box { animation-delay: 3.2s; }
+      .s6 .box { animation-delay: 4s; }
+      .s7 .box { animation: approve 7s ease-out 4.8s infinite; }
+      .dot { animation: travel 7s linear infinite both; }
+      .rejected { animation: rejected 7s ease-out infinite both; }
+      .flow { animation: dash 1.2s linear infinite; }
+    }
+    @keyframes lit {
+      0%   { fill: #0C2D5C; stroke: #4C9AFF; stroke-width: 2.5; }
+      14%  { fill: #0C2D5C; stroke: #4C9AFF; stroke-width: 2.5; }
+      26%  { fill: #111A2E; stroke: #2A3A5C; stroke-width: 1.5; }
+      100% { fill: #111A2E; stroke: #2A3A5C; stroke-width: 1.5; }
+    }
+    @keyframes approve {
+      0%   { fill: #0F3A2B; stroke: #36B37E; stroke-width: 2.5; }
+      22%  { fill: #0F3A2B; stroke: #36B37E; stroke-width: 2.5; }
+      30%  { fill: #111A2E; stroke: #2A3A5C; stroke-width: 1.5; }
+      100% { fill: #111A2E; stroke: #2A3A5C; stroke-width: 1.5; }
+    }
+    @keyframes travel {
+      0%      { transform: translateX(0);     opacity: 0; }
+      3%      { transform: translateX(0);     opacity: 1; }
+      68.57%  { transform: translateX(978px); opacity: 1; }
+      80%     { transform: translateX(978px); opacity: 0; }
+      100%    { transform: translateX(978px); opacity: 0; }
+    }
+    @keyframes rejected {
+      0%, 45%  { opacity: 0; transform: translateY(-6px); }
+      50%, 88% { opacity: 1; transform: none; }
+      96%, 100%{ opacity: 0; }
+    }
+    @keyframes dash { to { stroke-dashoffset: -16; } }
+  </style>
+
+  <rect width="1200" height="250" rx="18" fill="#0B1220"/>
+
+  <!-- Connector -->
+  <line class="flow" x1="111" y1="80" x2="1089" y2="80" stroke="#2A3A5C" stroke-width="2" stroke-dasharray="8 8"/>
+
+  <!-- Steps: centres at 111 + 163 * i -->
+  <g class="sans" text-anchor="middle">
+    <g class="step s1">
+      <rect class="box" x="45" y="40" width="132" height="80" rx="12"/>
+      <text class="name" x="111" y="74">Fingerprint</text>
+      <text class="note" x="111" y="96">error, stack frames</text>
+    </g>
+    <g class="step s2">
+      <rect class="box" x="208" y="40" width="132" height="80" rx="12"/>
+      <text class="name" x="274" y="74">Gather</text>
+      <text class="note" x="274" y="96">evidence E1…En</text>
+    </g>
+    <g class="step s3">
+      <rect class="box" x="371" y="40" width="132" height="80" rx="12"/>
+      <text class="name" x="437" y="74">Score</text>
+      <text class="note" x="437" y="96">heuristics, no AI</text>
+    </g>
+    <g class="step s4">
+      <rect class="box" x="534" y="40" width="132" height="80" rx="12"/>
+      <text class="name" x="600" y="74">Hypothesize</text>
+      <text class="note" x="600" y="96">cited claims</text>
+    </g>
+    <g class="step s5">
+      <rect class="box" x="697" y="40" width="132" height="80" rx="12"/>
+      <text class="name" x="763" y="74">Verify</text>
+      <text class="note" x="763" y="96">claim vs evidence</text>
+    </g>
+    <g class="step s6">
+      <rect class="box" x="860" y="40" width="132" height="80" rx="12"/>
+      <text class="name" x="926" y="74">Remediate</text>
+      <text class="note" x="926" y="96">fix patch</text>
+    </g>
+    <g class="step s7">
+      <rect class="box" x="1023" y="40" width="132" height="80" rx="12"/>
+      <text class="name" x="1089" y="74">✓ Approve</text>
+      <text class="note" x="1089" y="96">a person clicks</text>
+    </g>
+
+    <!-- Rejected branch under Verify -->
+    <g class="rejected">
+      <line x1="763" y1="120" x2="763" y2="150" stroke="#FF5630" stroke-width="2" stroke-dasharray="4 4"/>
+      <rect x="673" y="150" width="180" height="32" rx="16" fill="#4A1A12" stroke="#FF5630"/>
+      <text x="763" y="171" font-size="14" fill="#FFBDAD">✗ rejected, shown</text>
+    </g>
+  </g>
+
+  <!-- Travelling evidence dot -->
+  <circle class="dot" cx="111" cy="132" r="6" fill="#4C9AFF"/>
+
+  <text x="600" y="222" class="sans" font-size="14" fill="#8A9BB8" text-anchor="middle">Plain code finds and scores the suspects · the AI only sees short, cited snippets · nothing is written until a person approves</text>
+</svg>

@@ -1,6 +1,23 @@
+<p align="center">
+  <img src="docs/assets/hero.svg" width="100%" alt="DevSherlock: from production incident to root cause, with receipts. A magnifier scans a stack trace, passes the symptom in the connection pool and stops on the real source.">
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Atlassian%20Forge-0052CC?logo=atlassian&logoColor=white" alt="Atlassian Forge">
+  <img src="https://img.shields.io/badge/Rovo%20agent%20%2B%20MCP-6554C0" alt="Rovo agent and MCP">
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/tests-68%20passing-36B37E" alt="68 tests passing">
+  <img src="https://img.shields.io/badge/license-MIT-lightgrey" alt="MIT license">
+  <img src="https://img.shields.io/badge/Codegeist-2026-FF5630" alt="Codegeist 2026">
+</p>
+
 # DevSherlock
 
 **From production incident to root cause, with receipts.**
+
+<!-- Demo GIF: export docs/assets/demo.gif from your recordings, then uncomment the next line.
+<p align="center"><img src="docs/assets/demo.gif" width="100%" alt="Clicking Investigate on a Jira incident: DevSherlock ranks PR #1 as the cause, cites its evidence and shows rejected claims."></p>
+-->
 
 DevSherlock is an [Atlassian Forge](https://developer.atlassian.com/platform/forge/) app that investigates a production
 incident filed in Jira and finds the change that most likely caused it. Every claim links to its evidence, a second AI
@@ -27,6 +44,12 @@ You can use it in three places:
 3. **MCP tool** (`rovo:mcp`): a read-only `get_case` tool for Rovo Studio, Claude Code, Cursor and other MCP clients.
 
 ## Architecture
+
+<p align="center">
+  <img src="docs/assets/pipeline.svg" width="100%" alt="The investigation pipeline: fingerprint, gather evidence, score, hypothesize, verify (rejected claims are shown), remediate, then a person approves.">
+</p>
+
+How the pieces connect:
 
 ```mermaid
 flowchart LR
